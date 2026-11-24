@@ -105,15 +105,7 @@ export function Footer() {
             <span>© {new Date().getFullYear()} Fixoo Nova Building Maintenance. All rights reserved.</span>
             <span className="text-white/40">|</span>
             <span>
-            Design and Developed by {" "}
-            <a
-              href="https://www.mentecode.com/"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-primary hover:text-primary/80 transition-colors"
-            >
-              www.mentecode.com
-            </a>
+              Design and Developed by mentecode
             </span>
           </div>
         </div>
