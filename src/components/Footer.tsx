@@ -103,10 +103,6 @@ export function Footer() {
         <div className="py-7 text-center text-xs text-white/70 tracking-wide">
           <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
             <span>© {new Date().getFullYear()} Fixoo Nova Building Maintenance. All rights reserved.</span>
-            <span className="text-white/40">|</span>
-            <span>
-              Design and Developed by mentecode
-            </span>
           </div>
         </div>
       </div>
