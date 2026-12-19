@@ -15,6 +15,7 @@ return [
   'admin_password_hash' => 'REPLACE_WITH_PASSWORD_HASH',
 
   'site_url' => 'https://fixoonova.ae',
+  // On Hostinger this is overridden to ../fixoo-private/uploads (outside public_html).
   'uploads_path' => __DIR__ . '/../uploads',
   'uploads_url' => 'https://fixoonova.ae/uploads',
   'token_ttl_hours' => 24,

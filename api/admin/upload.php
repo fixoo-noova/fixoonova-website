@@ -39,7 +39,7 @@ if (!isset($allowed[$mime])) {
 }
 
 $uploadsPath = (string) $CONFIG['uploads_path'];
-if (!is_dir($uploadsPath) && !mkdir($uploadsPath, 0755, true) && !is_dir($uploadsPath)) {
+if (!ensure_dir($uploadsPath)) {
   json_response(['error' => 'Uploads directory missing on server'], 500);
 }
 

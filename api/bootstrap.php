@@ -6,7 +6,12 @@ if (!$isSitemap) {
   header('Content-Type: application/json; charset=utf-8');
 }
 
-$configPath = __DIR__ . '/config.php';
+require_once __DIR__ . '/uploads.php';
+
+$persistentConfig = persistent_config_path();
+$configPath = ($persistentConfig && is_file($persistentConfig))
+  ? $persistentConfig
+  : __DIR__ . '/config.php';
 $CONFIG = null;
 
 if (is_file($configPath)) {
@@ -39,10 +44,12 @@ if (is_file($configPath)) {
 if (!is_array($CONFIG)) {
   http_response_code(500);
   echo json_encode([
-    'error' => 'API not configured. Add api/config.php on the server, or set BLOG_DB_* environment variables in Hostinger.',
+    'error' => 'API not configured. Put config.php in fixoo-private next to public_html, or add api/config.php, or set BLOG_DB_* environment variables in Hostinger.',
   ]);
   exit;
 }
+
+$CONFIG['uploads_path'] = resolve_uploads_path($CONFIG);
 
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 $allowed = rtrim((string) $CONFIG['site_url'], '/');

@@ -3,7 +3,8 @@
   RewriteBase /
 
   RewriteRule ^api/ - [L]
-  RewriteRule ^uploads/ - [L]
+  # Blog images live outside public_html so deploys cannot delete them.
+  RewriteRule ^uploads/([A-Za-z0-9._-]+)$ /api/media.php?f=$1 [L,QSA]
   # One sitemap only. Former blog/index sitemap URLs all resolve here.
   RewriteRule ^(blog[-_/])?sitemap([_-]?(index|blog|posts))?\.xml$ /api/sitemap.php [L,NC]
 

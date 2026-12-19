@@ -7,4 +7,7 @@
 <Files "bootstrap.php">
   Require all denied
 </Files>
+<Files "uploads.php">
+  Require all denied
+</Files>
 Options -Indexes
