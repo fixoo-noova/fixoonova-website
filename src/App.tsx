@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { Layout } from "@/components/Layout";
 import { PageMeta } from "@/components/PageMeta";
@@ -11,13 +11,19 @@ import BlogPage from "@/routes/blog";
 import BlogPostPage from "@/routes/blog-post";
 import AdminBlogPage from "@/routes/admin/blog";
 import DubaiSouthPage from "@/routes/building-maintenance-dubai-south";
+import AcServicesPage from "@/routes/ac-services-dubai";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
+    if (pathname === "/building-maintenance-dubai-south") {
+      navigate("/building-maintenance-dubai-south/", { replace: true });
+      return;
+    }
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, [pathname]);
+  }, [navigate, pathname]);
 
   return null;
 }
@@ -56,8 +62,9 @@ export default function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/maintenance-plan" element={<MaintenancePlanPage />} />
-          <Route path="/building-maintenance-dubai-south" element={<DubaiSouthPage />} />
+          <Route path="/building-maintenance-dubai-south" element={<Navigate to="/building-maintenance-dubai-south/" replace />} />
           <Route path="/building-maintenance-dubai-south/" element={<DubaiSouthPage />} />
+          <Route path="/ac-services-dubai" element={<AcServicesPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/admin/blog" element={<AdminBlogPage />} />

@@ -14,7 +14,8 @@ export const OFFICE_ADDRESS = {
 export const DEFAULT_OG_IMAGE =
   "https://res.cloudinary.com/dg7r4k0up/image/upload/q_auto,f_auto,w_1200,h_630,c_fill/v1780903670/hero-banner-1_xdunup.jpg";
 
-export const DUBAI_SOUTH_PATH = "/building-maintenance-dubai-south";
+export const DUBAI_SOUTH_PATH = "/building-maintenance-dubai-south/";
+export const AC_SERVICES_PATH = "/ac-services-dubai";
 
 export type PageSeo = {
   title: string;
@@ -30,7 +31,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/": {
     title: "Building Maintenance Company in Dubai | Fixoo Nova",
     description:
-      "Trusted building maintenance company in Dubai providing AC, plumbing, electrical, handyman and renovation services across Dubai, with dedicated support in Dubai South.",
+      "Building maintenance company in Dubai for AC, plumbing, electrical, handyman and renovation, with dedicated support in Dubai South. Free inspection.",
     path: "/",
     h1: "Building Maintenance Company in Dubai",
   },
@@ -45,7 +46,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
         <section>
           <h1>About Fixoo Nova Building Maintenance Company in Dubai</h1>
           <p>Fixoo Nova is a building maintenance company in Dubai with more than 28 years of hands-on experience. We deliver AC, plumbing, electrical, handyman and property maintenance services for homes, villas and commercial buildings.</p>
-          <p>Fixoo Nova provides maintenance support across Dubai, with dedicated support in <a href="/building-maintenance-dubai-south">Dubai South</a>.</p>
+          <p>Fixoo Nova provides maintenance support across Dubai, with dedicated support in <a href="/building-maintenance-dubai-south/">Dubai South</a>.</p>
           <img src="https://res.cloudinary.com/dg7r4k0up/image/upload/q_auto,f_auto,w_1280,c_fill/v1780903670/hero-banner-3_nmgyob.jpg" alt="Dubai villa maintained by Fixoo Nova building maintenance technicians" width="1920" height="1080" />
         </section>
         <section>
@@ -91,7 +92,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       <main>
         <section>
           <h1>Building Maintenance Services in Dubai</h1>
-          <p>Fixoo Nova provides a complete suite of building maintenance services in Dubai for villas, apartments, offices and commercial properties, with dedicated support in <a href="/building-maintenance-dubai-south">Dubai South</a>.</p>
+          <p>Fixoo Nova provides a complete suite of building maintenance services in Dubai for villas, apartments, offices and commercial properties, with dedicated support in <a href="/building-maintenance-dubai-south/">Dubai South</a>.</p>
+          <p><a href="/ac-services-dubai">AC Service in Dubai</a></p>
         </section>
         <section>
           <h2>Featured building maintenance services</h2>
@@ -187,14 +189,14 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/maintenance-plan": {
     title: "Annual Maintenance Contract Dubai | Fixoo Nova",
     description:
-      "Annual maintenance contracts for homes, villas, offices and commercial properties in Dubai covering AC, plumbing, electrical and general property maintenance.",
+      "Annual maintenance contracts for villas, apartments, offices and commercial properties in Dubai. Book a free inspection with Fixoo Nova.",
     path: "/maintenance-plan",
     h1: "Annual Maintenance Contract in Dubai",
     crawlerHtml: `
       <main>
         <section>
           <h1>Annual Maintenance Contract in Dubai</h1>
-          <p>Protect your home or business with a single annual maintenance contract covering AC, plumbing, electrical and general property care across Dubai, including <a href="/building-maintenance-dubai-south">Dubai South</a>.</p>
+          <p>Our annual maintenance contract covers villas, apartments and offices across Dubai, including <a href="/building-maintenance-dubai-south/">Dubai South</a>.</p>
           <img src="https://res.cloudinary.com/dg7r4k0up/image/upload/q_auto,f_auto,w_1200,h_630,c_fill/v1780903670/hero-banner-1_xdunup.jpg" alt="Fixoo Nova technician performing scheduled AC maintenance in Dubai" width="1200" height="900" />
         </section>
         <section>
@@ -296,6 +298,78 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       </main>
     `,
   },
+  "/ac-services-dubai": {
+    title: "AC Service in Dubai & Dubai South | Fixoo Nova",
+    description:
+      "AC service, repair and yearly maintenance across Dubai, with dedicated support in Dubai South. Free inspection. Call Fixoo Nova today.",
+    path: "/ac-services-dubai",
+    h1: "AC Service in Dubai, With Dedicated Support in Dubai South",
+    ogImage:
+      "https://res.cloudinary.com/dg7r4k0up/image/upload/q_auto,f_auto,w_1200,h_630,c_fill/v1781679814/ac_dqt6h1.jpg",
+    crawlerHtml: `
+      <main>
+        <section>
+          <h1>AC Service in Dubai, With Dedicated Support in Dubai South</h1>
+          <p>A well-kept AC keeps your home or office cool and your electricity bill steady. Fixoo Nova looks after AC units across Dubai, and we are based close to Dubai South, so our team knows the area well. Qualified professional technicians. Free inspection.</p>
+          <p><a href="tel:+971508001238">Call Now</a> <a href="https://wa.me/971508001238">WhatsApp Us</a></p>
+          <img src="https://res.cloudinary.com/dg7r4k0up/image/upload/q_auto,f_auto,w_1200,h_900,c_fill/v1781679814/ac_dqt6h1.jpg" alt="Fixoo Nova technician servicing a ceiling-mounted AC unit in Dubai" width="1200" height="900" />
+        </section>
+        <section>
+          <h2>Our AC services</h2>
+          <ul>
+            <li>AC cleaning and servicing</li>
+            <li>AC repair</li>
+            <li>Gas top-up</li>
+            <li>Duct cleaning</li>
+            <li>AC installation and replacement</li>
+            <li>Yearly AC maintenance</li>
+          </ul>
+        </section>
+        <section>
+          <h2>AC Service in Dubai South</h2>
+          <p><a href="/building-maintenance-dubai-south/">Dubai South</a> is our home ground. We look after AC units for villas, apartments and offices in Dubai South, Emaar South, Villanova and Expo City. Because we work in the area every day, we can plan visits easily and keep your AC running smoothly through the year.</p>
+          <ul>
+            <li>Regular cleaning for better cooling and fresh air</li>
+            <li>Quick checks of filters, coils and drainage</li>
+            <li>Yearly care plans for villas in Dubai South</li>
+          </ul>
+        </section>
+        <section>
+          <h2>AC Service Across Dubai</h2>
+          <p>We also serve JVC, JVT, Discovery Gardens, Damac Hills 2, Dubai Investments Park, Business Bay, Dubai Marina, Palm Jumeirah, Downtown Dubai and Al Barsha. The same team and the same care, wherever you are in Dubai.</p>
+        </section>
+        <section>
+          <h2>Why Fixoo Nova?</h2>
+          <ul>
+            <li>Qualified professional technicians</li>
+            <li>Free inspection</li>
+            <li>Clear quotation before any work starts</li>
+            <li>One partner for AC, plumbing, electrical and handyman work</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Yearly AC care</h2>
+          <p>Want your AC looked after all year? Our annual maintenance contract covers villas, apartments and offices. Ask us about it during your free inspection. <a href="/maintenance-plan">Annual maintenance contract</a></p>
+        </section>
+        <section>
+          <h2>Questions people ask</h2>
+          <h3>How often should I service my AC in Dubai?</h3>
+          <p>Every 3 to 4 months is a good habit. <a href="/blog/how-often-service-ac-dubai">How often should you service your AC in Dubai?</a></p>
+          <h3>Do you serve Dubai South?</h3>
+          <p>Yes, it is our main area. We also cover all of Dubai.</p>
+          <h3>Is the inspection free?</h3>
+          <p>Yes. Call or WhatsApp us to book.</p>
+          <h3>Can I get a yearly contract?</h3>
+          <p>Yes. We offer annual maintenance contracts for villas, apartments and offices.</p>
+        </section>
+        <section>
+          <h2>Need AC service in Dubai or Dubai South?</h2>
+          <p>Book your free inspection today.</p>
+          <p><a href="tel:+971508001238">Call Now</a> <a href="https://wa.me/971508001238">WhatsApp Us</a></p>
+        </section>
+      </main>
+    `,
+  },
   "/building-maintenance-dubai-south": {
     title: "Building Maintenance in Dubai South | Fixoo Nova",
     description:
@@ -307,7 +381,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
         <section>
           <h1>Building Maintenance in Dubai South</h1>
           <h2>Professional Property Maintenance in Dubai South</h2>
-          <p>Fixoo Nova provides professional building and property maintenance services in Dubai South for residential, commercial and office properties. With 28+ years of experience, our team supports property owners, landlords, businesses and residents with reliable maintenance, repairs and ongoing property care. Dubai South is our primary local service area, while Fixoo Nova also provides maintenance services across Dubai.</p>
+          <p>Fixoo Nova provides professional building and property maintenance services in Dubai South for residential, commercial and office properties. With 28+ years of experience, our team supports property owners, tenants, businesses and residents with reliable maintenance, repairs and ongoing property care. Dubai South is our primary local service area, while Fixoo Nova also provides maintenance services across Dubai.</p>
         </section>
         <section>
           <h2>Property Maintenance Services in Dubai South</h2>

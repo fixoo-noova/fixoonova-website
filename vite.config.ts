@@ -6,4 +6,12 @@ import { prerenderRouteHtml } from "./vite-plugin-prerender-routes";
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), tsconfigPaths(), prerenderRouteHtml()],
+  server: {
+    proxy: {
+      "/api": {
+        target: "https://fixoonova.ae",
+        changeOrigin: true,
+      },
+    },
+  },
 });

@@ -2,23 +2,34 @@
   RewriteEngine On
   RewriteBase /
 
+  RewriteCond %{HTTP_HOST} ^www\.fixoonova\.ae$ [NC]
+  RewriteRule ^ https://fixoonova.ae%{REQUEST_URI} [R=301,L]
+
   RewriteRule ^api/ - [L]
   # Blog images live outside public_html so deploys cannot delete them.
   RewriteRule ^uploads/([A-Za-z0-9._-]+)$ /api/media.php?f=$1 [L,QSA]
   # One sitemap only. Former blog/index sitemap URLs all resolve here.
   RewriteRule ^(blog[-_/])?sitemap([_-]?(index|blog|posts))?\.xml$ /api/sitemap.php [L,NC]
 
+  RewriteRule ^building-maintenance-dubai-south$ /building-maintenance-dubai-south/ [R=301,L]
+
+  RewriteRule ^blog/?$ /api/render-blog.php [L]
+  RewriteRule ^blog/([A-Za-z0-9-]+)/?$ /api/render-blog.php?slug=$1 [L]
+
   RewriteRule ^about/?$ /about/index.html [L]
   RewriteRule ^services/?$ /services/index.html [L]
   RewriteRule ^maintenance-plan/?$ /maintenance-plan/index.html [L]
   RewriteRule ^contact/?$ /contact/index.html [L]
-  RewriteRule ^blog/?$ /blog/index.html [L]
   RewriteRule ^building-maintenance-dubai-south/?$ /building-maintenance-dubai-south/index.html [L]
+  RewriteRule ^ac-services-dubai/?$ /ac-services-dubai/index.html [L]
+  RewriteRule ^admin/blog/?$ /index.html [L]
 
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  RewriteRule . - [R=404,L]
 </IfModule>
+
+ErrorDocument 404 /404.html
 
 # Long cache for hashed static assets produced by Vite build.
 # This reduces repeat downloads on mobile and improves LCP consistency.

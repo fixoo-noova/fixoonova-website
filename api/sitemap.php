@@ -15,6 +15,7 @@ $urls = [
   ['loc' => $site . '/maintenance-plan', 'changefreq' => 'weekly', 'priority' => '0.9'],
   ['loc' => $site . '/blog', 'changefreq' => 'weekly', 'priority' => '0.7'],
   ['loc' => $site . '/building-maintenance-dubai-south/', 'changefreq' => 'weekly', 'priority' => '0.9'],
+  ['loc' => $site . '/ac-services-dubai', 'changefreq' => 'weekly', 'priority' => '0.9'],
   ['loc' => $site . '/contact', 'changefreq' => 'monthly', 'priority' => '0.7'],
 ];
 

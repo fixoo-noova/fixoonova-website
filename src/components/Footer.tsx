@@ -46,6 +46,7 @@ export function Footer() {
                 { to: "/services", label: "Services" },
                 { to: "/maintenance-plan", label: "Maintenance Plan" },
                 { to: DUBAI_SOUTH_PATH, label: "Dubai South" },
+                { to: "/ac-services-dubai", label: "AC Services" },
                 { to: "/blog", label: "Blog" },
                 { to: "/contact", label: "Contact" },
               ].map((l) => (

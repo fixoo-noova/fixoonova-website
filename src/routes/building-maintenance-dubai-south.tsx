@@ -146,7 +146,7 @@ export default function DubaiSouthPage() {
         <p className="text-lg text-muted-foreground max-w-3xl leading-relaxed">
           Fixoo Nova provides professional building and property maintenance services in Dubai South
           for residential, commercial and office properties. With 28+ years of experience, our team
-          supports property owners, landlords, businesses and residents with reliable maintenance,
+          supports property owners, tenants, businesses and residents with reliable maintenance,
           repairs and ongoing property care. Dubai South is our primary local service area, while
           Fixoo Nova also provides maintenance services across Dubai.
         </p>

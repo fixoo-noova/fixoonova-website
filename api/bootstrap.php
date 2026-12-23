@@ -1,8 +1,10 @@
 <?php
 declare(strict_types=1);
 
-$isSitemap = str_ends_with((string) ($_SERVER['SCRIPT_NAME'] ?? ''), 'sitemap.php');
-if (!$isSitemap) {
+$scriptName = (string) ($_SERVER['SCRIPT_NAME'] ?? '');
+$isSitemap = str_ends_with($scriptName, 'sitemap.php');
+$isBlogRender = str_ends_with($scriptName, 'render-blog.php');
+if (!$isSitemap && !$isBlogRender) {
   header('Content-Type: application/json; charset=utf-8');
 }
 

@@ -3,7 +3,7 @@ import path from "node:path";
 import type { Plugin } from "vite";
 import { absoluteUrl, DEFAULT_OG_IMAGE, PAGE_SEO, SITE_NAME, type PageSeo } from "./src/lib/seo";
 
-const ROUTES_TO_PRERENDER = ["/about", "/services", "/maintenance-plan", "/contact", "/blog", "/building-maintenance-dubai-south"] as const;
+const ROUTES_TO_PRERENDER = ["/about", "/services", "/maintenance-plan", "/contact", "/blog", "/building-maintenance-dubai-south", "/ac-services-dubai"] as const;
 
 function escapeHtml(value: string) {
   return value
@@ -115,6 +115,16 @@ export function prerenderRouteHtml(): Plugin {
         fs.mkdirSync(outDir, { recursive: true });
         fs.writeFileSync(path.join(outDir, "index.html"), html);
       }
+
+      const notFound = applyPageSeo(source, {
+        title: "Page Not Found | Fixoo Nova",
+        description: "The page you are looking for does not exist or has been moved.",
+        path: "/404",
+        h1: "Page not found",
+        noindex: true,
+        crawlerHtml: `<main><h1>Page not found</h1><p>The page you are looking for does not exist or has been moved.</p><p><a href="/">Go home</a></p></main>`,
+      });
+      fs.writeFileSync(path.join(distDir, "404.html"), notFound);
 
       // Hostinger: ship api/ + sql/. Blog images stay in ../fixoo-private/uploads.
       copyHostingerBackend(distDir);

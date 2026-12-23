@@ -42,6 +42,7 @@ import team from "@/assets/team.jpg";
 import kitchen from "@/assets/project-kitchen.jpg";
 import servicesVideo from "../../public/ac-repair.mp4";
 import { DUBAI_SOUTH_PATH, SITE_URL } from "@/lib/seo";
+import { fetchPublishedPosts, type BlogPost } from "@/lib/blogApi";
 import {
   injectJsonLd,
   localBusinessSchema,
@@ -265,6 +266,21 @@ export default function IndexPage() {
   const [heroApi, setHeroApi] = useState<CarouselApi>();
   const [activeHeroIndex, setActiveHeroIndex] = useState(0);
   const [shouldPlayVideo, setShouldPlayVideo] = useState(false);
+  const [latestGuides, setLatestGuides] = useState<BlogPost[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchPublishedPosts(1, 3)
+      .then((data) => {
+        if (!cancelled) setLatestGuides(data.posts.slice(0, 3));
+      })
+      .catch(() => {
+        if (!cancelled) setLatestGuides([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -1197,6 +1213,38 @@ export default function IndexPage() {
           </div>
         </div>
       </section>
+
+      {latestGuides.length > 0 ? (
+        <section className="py-20 px-6 lg:px-10 max-w-7xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+            <div>
+              <span className="eyebrow">GUIDES</span>
+              <h2 className="font-display text-4xl sm:text-5xl mt-3">Latest guides</h2>
+            </div>
+            <Link to="/blog" className="text-sm font-semibold text-primary hover:underline">
+              View all guides
+            </Link>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {latestGuides.map((post) => (
+              <article key={post.id} className="premium-card premium-card-hover p-6 flex flex-col">
+                <h3 className="font-display text-2xl leading-snug">
+                  <Link to={`/blog/${post.slug}`} className="hover:text-primary transition-colors">
+                    {post.title}
+                  </Link>
+                </h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
+                <Link
+                  to={`/blog/${post.slug}`}
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                >
+                  Read guide <ArrowRight className="h-4 w-4" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {/* FAQ */}
       <section data-reveal-group className="relative w-full overflow-hidden bg-[#0a1018] py-24 px-6 lg:px-10" id="faq">

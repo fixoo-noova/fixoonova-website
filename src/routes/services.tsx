@@ -309,6 +309,11 @@ export default function ServicesPage() {
           </Link>
           .
         </p>
+        <p className="mt-4">
+          <Link to="/ac-services-dubai" className="text-foreground underline-offset-4 hover:underline">
+            AC Service in Dubai
+          </Link>
+        </p>
       </section>
 
       <section className="px-6 lg:px-10 pb-12 max-w-7xl mx-auto">

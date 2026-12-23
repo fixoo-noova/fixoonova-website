@@ -10,8 +10,10 @@
     { "source": "/contact/", "destination": "/contact/index.html" },
     { "source": "/blog", "destination": "/blog/index.html" },
     { "source": "/blog/", "destination": "/blog/index.html" },
-    { "source": "/building-maintenance-dubai-south", "destination": "/building-maintenance-dubai-south/index.html" },
+    { "source": "/building-maintenance-dubai-south", "destination": "/building-maintenance-dubai-south/" },
     { "source": "/building-maintenance-dubai-south/", "destination": "/building-maintenance-dubai-south/index.html" },
+    { "source": "/ac-services-dubai", "destination": "/ac-services-dubai/index.html" },
+    { "source": "/ac-services-dubai/", "destination": "/ac-services-dubai/index.html" },
     { "source": "/((?!assets/).*)", "destination": "/index.html" }
   ]
 }
