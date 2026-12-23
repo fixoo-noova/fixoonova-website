@@ -71,7 +71,10 @@ function blog_apply_seo(string $html, string $title, string $description, string
 
 function blog_safe_content(string $html): string
 {
-  $html = preg_replace('#<(script|iframe|object|embed)[\s\S]*?</\1>#i', '', $html) ?? $html;
+  $html = preg_replace('#<(script|iframe|object|embed|form)[\s\S]*?</\1>#i', '', $html) ?? $html;
+  $html = preg_replace('#<(script|iframe|object|embed|form)\b[^>]*>#i', '', $html) ?? $html;
+  $html = preg_replace('/\son[a-z]+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $html) ?? $html;
+  $html = preg_replace('/\s(href|src|xlink:href)\s*=\s*([\'"])\s*javascript:[^\'"]*\2/i', '', $html) ?? $html;
   return $html;
 }
 

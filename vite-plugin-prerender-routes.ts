@@ -91,8 +91,11 @@ function copyDir(src: string, dest: string, skipNames: Set<string> = new Set()) 
 
 function copyHostingerBackend(distDir: string) {
   const root = process.cwd();
-  copyDir(path.join(root, "api"), path.join(distDir, "api"), new Set(["config.php"]));
-  copyDir(path.join(root, "sql"), path.join(distDir, "sql"));
+  copyDir(
+    path.join(root, "api"),
+    path.join(distDir, "api"),
+    new Set(["config.php", "config.example.php", "generate-password-hash.php"]),
+  );
 }
 
 export function prerenderRouteHtml(): Plugin {
@@ -126,9 +129,9 @@ export function prerenderRouteHtml(): Plugin {
       });
       fs.writeFileSync(path.join(distDir, "404.html"), notFound);
 
-      // Hostinger: ship api/ + sql/. Blog images stay in ../fixoo-private/uploads.
+      // Hostinger: ship api/. Keep sql/ off public_html.
       copyHostingerBackend(distDir);
-      console.log("Hostinger: copied api/ and sql/ into dist/");
+      console.log("Hostinger: copied api/ into dist/");
       console.log(
         "Hostinger: blog images are stored outside public_html in fixoo-private/uploads.",
       );

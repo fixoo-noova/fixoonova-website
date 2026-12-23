@@ -10,4 +10,7 @@
 <Files "uploads.php">
   Require all denied
 </Files>
+<Files "generate-password-hash.php">
+  Require all denied
+</Files>
 Options -Indexes

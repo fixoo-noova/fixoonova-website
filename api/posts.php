@@ -49,5 +49,5 @@ try {
 
   json_response(['error' => 'Method not allowed'], 405);
 } catch (Throwable $e) {
-  json_response(['error' => 'Server error', 'detail' => $e->getMessage()], 500);
+  json_response(['error' => 'Server error'], 500);
 }

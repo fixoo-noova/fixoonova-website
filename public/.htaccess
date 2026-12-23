@@ -5,6 +5,9 @@
   RewriteCond %{HTTP_HOST} ^www\.fixoonova\.ae$ [NC]
   RewriteRule ^ https://fixoonova.ae%{REQUEST_URI} [R=301,L]
 
+  # Keep source, dependency, and schema files off the public site.
+  RewriteRule ^(?:\.git|node_modules|src|scripts|sql)(?:/|$) - [F,L]
+
   RewriteRule ^api/ - [L]
   # Blog images live outside public_html so deploys cannot delete them.
   RewriteRule ^uploads/([A-Za-z0-9._-]+)$ /api/media.php?f=$1 [L,QSA]
@@ -30,6 +33,10 @@
 </IfModule>
 
 ErrorDocument 404 /404.html
+
+<FilesMatch "^(package(-lock)?\.json|composer\.(json|lock)|\.env.*|.*\.sql)$">
+  Require all denied
+</FilesMatch>
 
 # Long cache for hashed static assets produced by Vite build.
 # This reduces repeat downloads on mobile and improves LCP consistency.
